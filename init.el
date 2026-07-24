@@ -60,6 +60,7 @@ This function should only modify configuration layer settings."
      treemacs
      ;; My own packages that I've added on top of the defaults
      (common-lisp :variables inferior-lisp-program "sbcl")
+     epub
      )
 
 
@@ -74,7 +75,8 @@ This function should only modify configuration layer settings."
    dotspacemacs-additional-packages '(
                                       math-preview
                                       org-fragtog
-                                      org-modern)
+                                      org-modern
+                                      org-noter)
 
    ;; A list of packages that cannot be updated.
    dotspacemacs-frozen-packages '()
@@ -299,7 +301,7 @@ It should only modify the values of Spacemacs settings."
    ;; Size (in MB) above which spacemacs will prompt to open the large file
    ;; literally to avoid performance issues. Opening a file literally means that
    ;; no major mode or minor modes are active. (default is 1)
-   dotspacemacs-large-file-size 1
+   dotspacemacs-large-file-size 10
 
    ;; Location where to auto-save files. Possible values are `original' to
    ;; auto-save the file in-place, `cache' to auto-save the file to another
@@ -651,6 +653,8 @@ before packages are loaded."
   ;; Enable automatic rendering of latex
   ;; Increase LaTeX fragment size in Org-mode (1.5x larger)
   (setq org-format-latex-options (plist-put org-format-latex-options :scale 1.5))
+  (setq tab-always-indent 'complete)
+  (delete-selection-mode 1)
 
   )
 
@@ -674,7 +678,7 @@ This function is called at the very end of Spacemacs initialization."
          centered-cursor-mode clean-aindent-mode closql code-review
          column-enforce-mode company company-quickhelp deferred define-word
          devdocs diminish dired-quick-sort disable-mouse dotenv-mode drag-stuff
-         dumb-jump elisp-def elisp-demos elisp-slime-nav emacsql emojify emr
+         dumb-jump elisp-def elisp-demos elisp-slime-nav emacsql emojify emr esxml
          eval-sexp-fu evil-anzu evil-args evil-cleverparens evil-collection
          evil-easymotion evil-escape evil-evilified-state evil-exchange
          evil-goggles evil-iedit-state evil-indent-plus evil-lion evil-lisp-state
@@ -691,7 +695,7 @@ This function is called at the very end of Spacemacs initialization."
          hl-todo holy-mode htmlize hungry-delete hybrid-mode indent-guide info+
          inspector link-hint log4e lorem-ipsum lsp-mode lsp-origami lsp-treemacs
          lsp-ui macrostep magit magit-section markdown-mode math-preview
-         multi-line mwim nameless open-junk-file org org-category-capture
+         multi-line mwim nameless nov open-junk-file org org-category-capture
          org-cliplink org-contrib org-download org-fragtog org-mime org-modern
          org-pomodoro org-present org-project-capture org-projectile org-rich-yank
          org-roam org-superstar orgit orgit-forge origami overseer package-lint
